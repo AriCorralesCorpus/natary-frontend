@@ -68,37 +68,40 @@ function Admin() {
   };
 
   // STOCK
-  const actualizarStock = async (id, stock) => {
-    const n = Number(stock);
-    if (stock === "" || !Number.isInteger(n) || n < 0) {
-      alert("El stock debe ser un entero mayor o igual a 0");
-      cargarProductos(); // vuelve al valor guardado
-      return;
-    }
-    
-    const token = localStorage.getItem("token");
+  const actualizarStock = async (id, stock, input, original) => {
+  const n = Number(stock);
 
-    try {
-      const res = await fetch(`${API}/api/productos/stock/${id}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`
-        },
-        body: JSON.stringify({ stock })
-      });
+  // Validación inmediata en el navegador
+  if (stock === "" || !Number.isInteger(n) || n < 0) {
+    if (input) input.value = original; // restaura ANTES del aviso
+    alert("El stock debe ser un entero mayor o igual a 0");
+    return;
+  }
 
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        alert(data.message || "No se pudo actualizar el stock");
-      }
-      cargarProductos(); // si falló, vuelve al valor real guardado
-    } catch (error) {
-      console.error(error);
-      alert("No se pudo conectar con el servidor");
-      cargarProductos();
+  const token = localStorage.getItem("token");
+
+  try {
+    const res = await fetch(`${API}/api/productos/stock/${id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`
+      },
+      body: JSON.stringify({ stock })
+    });
+
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      if (input) input.value = original;
+      alert(data.message || "No se pudo actualizar el stock");
     }
-  };
+    cargarProductos();
+  } catch (error) {
+    console.error(error);
+    if (input) input.value = original;
+    alert("No se pudo conectar con el servidor");
+  }
+};
 
   // ELIMINAR
   const eliminar = async (id) => {
@@ -161,16 +164,18 @@ function Admin() {
               <p>${p.precio_pro}</p>
 
               <label>Stock</label>
-              <input
-                key={`${p.cve_pro}-${p.stock_pro}`}
-                type="number"
-                min="0"
-                step="1"
-                defaultValue={p.stock_pro}
-                onBlur={(e) =>
-                  actualizarStock(p.cve_pro, e.target.value)
-                }
-              />
+             <input
+  key={`${p.cve_pro}-${p.stock_pro}`}
+  type="number"
+  min="0"
+  step="1"
+  defaultValue={p.stock_pro}
+  onBlur={(e) => {
+    // si no cambió, no hace nada (evita avisos y peticiones repetidas)
+    if (String(e.target.value) === String(p.stock_pro)) return;
+    actualizarStock(p.cve_pro, e.target.value, e.target, p.stock_pro);
+  }}
+/>
 
               <button
                 className="btn-delete"
