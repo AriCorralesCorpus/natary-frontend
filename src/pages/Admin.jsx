@@ -13,9 +13,7 @@ function Admin() {
     try {
       const token = localStorage.getItem("token");
       const res = await fetch(`${API}/api/productos`, {
-        headers: {
-          Authorization: `Bearer ${token}`
-        }
+        headers: { Authorization: `Bearer ${token}` }
       });
       const data = await res.json();
       if (res.ok && Array.isArray(data)) {
@@ -50,9 +48,7 @@ function Admin() {
     try {
       const res = await fetch(`${API}/api/productos`, {
         method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`
-        },
+        headers: { Authorization: `Bearer ${token}` },
         body: formData
       });
 
@@ -76,7 +72,7 @@ function Admin() {
     const token = localStorage.getItem("token");
 
     try {
-      await fetch(`${API}/api/productos/stock/${id}`, {
+      const res = await fetch(`${API}/api/productos/stock/${id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -84,9 +80,16 @@ function Admin() {
         },
         body: JSON.stringify({ stock })
       });
-      cargarProductos();
+
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        alert(data.message || "No se pudo actualizar el stock");
+      }
+      cargarProductos(); // si falló, vuelve al valor real guardado
     } catch (error) {
       console.error(error);
+      alert("No se pudo conectar con el servidor");
+      cargarProductos();
     }
   };
 
@@ -97,15 +100,15 @@ function Admin() {
     const token = localStorage.getItem("token");
 
     try {
-      await fetch(`${API}/api/productos/${id}`, {
+      const res = await fetch(`${API}/api/productos/${id}`, {
         method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${token}`
-        }
+        headers: { Authorization: `Bearer ${token}` }
       });
+      if (!res.ok) alert("No se pudo eliminar el producto");
       cargarProductos();
     } catch (error) {
       console.error(error);
+      alert("No se pudo conectar con el servidor");
     }
   };
 
@@ -127,10 +130,10 @@ function Admin() {
 
         <form onSubmit={agregarProducto} encType="multipart/form-data">
           <input name="nombre" placeholder="Nombre" required />
-          <input name="descripcion" placeholder="Descripción" />
-          <input name="precio" type="number" placeholder="Precio" required />
-          <input name="stock" type="number" placeholder="Stock" required />
-          <input name="imagen" type="file" required />
+          <input name="descripcion" placeholder="Descripción" required />
+          <input name="precio" type="number" min="0.01" step="0.01" placeholder="Precio" required />
+          <input name="stock" type="number" min="0" step="1" placeholder="Stock" required />
+          <input name="imagen" type="file" accept="image/*" required />
 
           <button type="submit">Guardar producto</button>
         </form>
@@ -154,6 +157,8 @@ function Admin() {
               <input
                 key={`${p.cve_pro}-${p.stock_pro}`}
                 type="number"
+                min="0"
+                step="1"
                 defaultValue={p.stock_pro}
                 onBlur={(e) =>
                   actualizarStock(p.cve_pro, e.target.value)
