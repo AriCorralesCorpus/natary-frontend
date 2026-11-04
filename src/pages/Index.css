@@ -940,6 +940,17 @@ transform:translateY(-2px);
   background: rgba(255,255,255,0.3);
   color: white;
 }
+.login-box .error,
+.login-box .ok {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  color: #fff;
+}
+.login-box .error { background: rgba(176, 0, 32, 0.9); }
+.login-box .ok    { background: rgba(27, 120, 60, 0.9); }
 
 /* Error */
 .error {

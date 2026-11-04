@@ -56,10 +56,8 @@ const [correo, setCorreo] = useState("");
 
 
         }catch(error){
-
-            setMensaje("Error del servidor");
-
-        }
+    setMensaje("No se pudo conectar con el servidor. Revisa tu conexión a internet e inténtalo de nuevo.");
+}
 
     };
 
@@ -83,23 +81,19 @@ const [correo, setCorreo] = useState("");
 
 
                 {mensaje &&
-                <p>{mensaje}</p>
-                }
+<p className={mensaje.includes("correctamente") ? "ok" : "error"}>{mensaje}</p>
+}
 
 
                 <form onSubmit={registrar}>
 
-<input
-type="text"
-placeholder="Nombre"
-value={nombre}
-onChange={(e)=>setNombre(e.target.value)}
-/>
+<input type="text" placeholder="Nombre" value={nombre} required onChange={(e)=>setNombre(e.target.value)} />
 
 <input
 type="text"
 placeholder="Apellido paterno"
 value={apellidoP}
+required
 onChange={(e)=>setApellidoP(e.target.value)}
 />
 
@@ -111,22 +105,29 @@ onChange={(e)=>setApellidoM(e.target.value)}
 />
 
 <input
-type="text"
-placeholder="Teléfono"
+type="tel"
+inputMode="numeric"
+placeholder="Teléfono (10 d[igitos)"
 value={telefono}
-onChange={(e)=>setTelefono(e.target.value)}
+maxLength={10}
+pattern="[0-9]{10}"
+title="Escribe 10 digitos, solo numeros"
+required
+onChange={(e)=>setTelefono(e.target.value.replace(/\D/g, ""))}
 />
 
 <input
 type="email"
 placeholder="Correo"
 value={correo}
+required
 onChange={(e)=>setCorreo(e.target.value)}
 />
                     <input
                     type="text"
                     placeholder="Usuario"
                     value={usuario}
+                    required
                     onChange={(e)=>setUsuario(e.target.value)}
                     />
 
@@ -135,6 +136,7 @@ onChange={(e)=>setCorreo(e.target.value)}
                     type="password"
                     placeholder="Contraseña"
                     value={password}
+                    required
                     onChange={(e)=>setPassword(e.target.value)}
                     />
 

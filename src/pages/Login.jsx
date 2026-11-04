@@ -25,7 +25,7 @@ function Login() {
     console.log(data);
 
 if (!res.ok) {
-  setError(data.message);
+  setError(data.message || "No se pudo iniciar sesión");
   return;
 }
 
@@ -52,8 +52,12 @@ if (data.usuario.tipo === 1) {
 }
 
   } catch (err) {
-    setError("Error en el servidor");
+  if (err instanceof SyntaxError) {
+    setError("El servidor no respondió correctamente. Inténtalo de nuevo en unos segundos.");
+  } else {
+    setError("No se pudo conectar con el servidor. Revisa tu conexión a internet.");
   }
+}
 };
 
 
