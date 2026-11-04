@@ -69,6 +69,13 @@ function Admin() {
 
   // STOCK
   const actualizarStock = async (id, stock) => {
+    const n = Number(stock);
+    if (stock === "" || !Number.isInteger(n) || n < 0) {
+      alert("El stock debe ser un entero mayor o igual a 0");
+      cargarProductos(); // vuelve al valor guardado
+      return;
+    }
+    
     const token = localStorage.getItem("token");
 
     try {
