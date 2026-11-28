@@ -14,7 +14,9 @@ function Privacidad() {
         </div>
 
         <button
-          onClick={() => navigate("/")}
+          onClick={() => 
+            window.history.length > 1 ? navigate(-1) : navigate("/")
+          }
         >
           ← Regresar
         </button>

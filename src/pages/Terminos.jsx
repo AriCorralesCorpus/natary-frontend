@@ -13,7 +13,11 @@ function Terminos() {
           <span>NATARY</span>
         </div>
 
-        <button onClick={() => navigate("/")}>
+        <button
+          onClick={() => 
+            window.history.length > 1 ? navigate(-1) : navigate("/")
+          }
+        >
           ← Regresar
         </button>
       </header>
