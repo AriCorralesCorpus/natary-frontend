@@ -100,10 +100,10 @@ const respuesta = await fetch(
     return(
 
 
-        <div className="container py-5">
+        <div className="container py-4 py-md-5 min-vh-100">
 
 
-          <div className="d-flex justify-content-between mb-4 align-items-center">
+          <div className="d-flex justify-content-between flex-wrap gap-2 mb-4 align-items-center">
 
 
     <h2>
@@ -150,7 +150,7 @@ const respuesta = await fetch(
 
 
 
-
+<div className="table-responsive">
             <table className="table table-bordered shadow">
 
 
@@ -256,55 +256,16 @@ const respuesta = await fetch(
 
 
 
-                            <td>
-
-
-
-                                <button
-
-                                    className="btn btn-warning me-2"
-
-
-                                    onClick={()=>navigate(
-
-                                        "/editor/productos/editar",
-
-                                        {
-
-                                            state:producto
-
-                                        }
-
-                                    )}
-
-                                >
-
-                                    Editar
-
-                                </button>
-
-
-
-
-
-
-
-                                <button
-
-                                    className="btn btn-danger"
-
-
-                                    onClick={()=>setProductoEliminar(producto)}
-
-                                >
-
-                                    Eliminar
-
-                                </button>
-
-
-
-                            </td>
+                           <td>
+  <div className="d-flex flex-column flex-sm-row gap-1">
+    <button className="btn btn-warning btn-sm" onClick={()=>navigate("/editor/productos/editar",{state:producto})}>
+      Editar
+    </button>
+    <button className="btn btn-danger btn-sm" onClick={()=>setProductoEliminar(producto)}>
+      Eliminar
+    </button>
+  </div>
+</td>
 
 
 
@@ -325,6 +286,7 @@ const respuesta = await fetch(
 
 
             </table>
+            </div>
 
 
 

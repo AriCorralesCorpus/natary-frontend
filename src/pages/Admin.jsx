@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import "./Admin.css";
 import useEnVivo from "../hooks/useEnVivo";
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:4000";
+import { API } from "../config";
 
 function Admin() {
   const [productos, setProductos] = useState([]);
