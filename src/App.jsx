@@ -25,7 +25,14 @@ return(
 <Routes>
 
 <Route path="/" element={<Index />} />
-<Route path="/catalogo" element={<Catalogo />} />
+<Route 
+path="/catalogo" 
+element={
+<RutaProtegida rolPermitido={2} permitirInvitado>
+    <Catalogo />
+    </RutaProtegida>
+}
+/>
 
 <Route path="/login" element={<Login />} />
 <Route path="/registro" element={<Registro />} />
