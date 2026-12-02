@@ -17,6 +17,8 @@ import accesorios from "../assets/accesorios.avif";
 import { useState, useEffect } from "react";
 import { API } from "../config";
 import useEnVivo from "../hooks/useEnVivo";
+import { rolDe, destinoPorTipo } from "../utils/rutas";
+
 function Index(){
 
 const navigate = useNavigate();
@@ -26,6 +28,16 @@ const [mostrarQuienes, setMostrarQuienes] = useState(false);
 const [bannerEvento, setBannerEvento] = useState(banner1);
 const [mensajeEvento, setMensajeEvento] = useState("Diseños Personalizados");
 const usuario = JSON.parse(localStorage.getItem("usuario"));
+const haySesion = !!localStorage.getItem("token") && !!usuario;
+const rol = rolDe(usuario);   // 1 admin, 2 cliente, 3 editor
+
+const cerrarSesion = () => {
+  if (!window.confirm("¿Deseas cerrar sesión?")) return;
+  localStorage.removeItem("token");
+  localStorage.removeItem("usuario");
+  localStorage.removeItem("permisos");
+  navigate("/login");
+};
 
 const agregarAlCarrito = async (producto) => {
 
@@ -149,13 +161,28 @@ return (
 
 <nav className="menu">
 
-<button onClick={() => navigate("/login")}>
-Iniciar Sesión
-</button>
+{!haySesion && (
+  <>
+    <button onClick={() => navigate("/login")}>Iniciar Sesión</button>
+    <button onClick={() => navigate("/catalogo")}>Catálogo</button>
+  </>
+)}
 
-<button onClick={() => navigate("/catalogo")}>
-Catálogo
-</button>
+{haySesion && rol === 2 && (
+  <>
+    <button onClick={() => navigate("/catalogo")}>Catálogo</button>
+    <button onClick={() => navigate("/carrito")}>Carrito</button>
+    <button onClick={() => navigate("/mis-compras")}>Mis compras</button>
+    <button onClick={cerrarSesion}>Cerrar sesión</button>
+  </>
+)}
+
+{haySesion && rol !== 2 && (
+  <>
+    <button onClick={() => navigate(destinoPorTipo(rol))}>Mi panel</button>
+    <button onClick={cerrarSesion}>Cerrar sesión</button>
+  </>
+)}
 
 </nav>
 
