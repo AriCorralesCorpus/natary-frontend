@@ -22,12 +22,11 @@ padding:0;
 
 .texto-evento{
     color: rgb(0, 0, 0);
-    font-size: clamp(16px, 4vw, 50px);
+    font-size: clamp(16px, 2.2vw, 30px);
     text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
 }
 
 .pagina{
-
 width:100%;
 min-height:100vh;
 
@@ -364,15 +363,18 @@ grid-template-columns:1fr;
 ===================== */
 
 .banner-principal{
-width:100%;
-margin-bottom:40px;
+width: 100%;
+max-width: 1200px;
+margin: 0 auto 40px;
+border-radius: 20px;
+overflow: hidden;
+box-shadow: 0 8px 20px rgba(0,0,0,.15);
 }
 
 .banner-img{
 width: 100%;
 height: auto;
 aspect-ratio: 12 / 5;
-max-height: 500px;
 object-fit: cover;
 display: block;
 }
@@ -1222,5 +1224,33 @@ transform:translateY(-2px);
 
   .menu button {
     white-space: nowrap;
+  }
+}
+
+@media (min-width: 769px) {
+
+  .banner-principal .carousel-caption {
+    left: 15%;
+    right: 15%;
+    bottom: 18px;
+    padding: 10px 18px;
+    background: rgba(255, 255, 255, 0.82);
+    border-radius: 15px;
+    color: #76208c;
+  }
+
+  .banner-principal .carousel-caption h2 {
+    font-size: clamp(18px, 2.4vw, 30px);
+    margin: 0;
+  }
+
+  .banner-principal .carousel-caption p {
+    margin: 4px 0 0;
+  }
+
+  .banner-principal .titulo-evento,
+  .banner-principal .texto-evento {
+    color: #76208c;
+    text-shadow: none;
   }
 }
